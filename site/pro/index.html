@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vigil Pro · Vendor vulnerability alerts for small IT teams</title>
+<meta name="description" content="Vigil Pro watches CISA KEV, the CVE List and vendor security feeds every 15 minutes and alerts your Slack, Teams, Discord or Telegram when a serious advisory hits a vendor you use.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">VIGIL<span>PRO</span></a>
+  <nav><a href="#how">How it works</a><a href="#msp">For MSPs</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <h1>Know when a serious vulnerability hits your vendors, without watching ten feeds.</h1>
+    <p>Vigil Pro checks CISA's Known Exploited Vulnerabilities list, the CVE List and vendor security feeds every 15 minutes. When an advisory matches a vendor on your list and is actively exploited or critical, it posts an alert to your team chat with the details and a ready-to-paste ticket summary.</p>
+    <a class="btn" href="#pricing">See plans</a><a class="btn ghost" href="#how">How it works</a>
+  </div>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="grid">
+      <div class="card"><h3>1. Tell us your vendors</h3><p>After checkout you send a list of vendors, or specific products if you want fewer alerts (for example Fortinet, or Citrix NetScaler only). Only names. We never ask for device lists, versions, IP addresses or customer data.</p></div>
+      <div class="card"><h3>2. We watch the sources</h3><p>An automated job reads CISA KEV, the CVE List, NVD, FIRST EPSS and vendor feeds (Fortinet, Cisco, Palo Alto, Microsoft, Sophos, SonicWall) every 15 minutes and merges duplicates.</p></div>
+      <div class="card"><h3>3. You get one clear alert</h3><p>When an advisory matches one of your vendors and meets your rule (default: actively exploited, or CVSS 9.0 and above), it is posted to your Slack, Microsoft Teams, Discord or Telegram channel.</p></div>
+    </div>
+    <p class="note">Most alerts arrive within about an hour of the source publishing. Timing depends on when vendors and CISA publish and on scheduled job timing, so this is a typical figure, not a guarantee.</p>
+  </section>
+
+  <section id="msp">
+    <h2>Built for MSPs</h2>
+    <p class="lead">If you look after many clients, a new firewall or VPN advisory means working out which clients are exposed and who tells them. Vigil Pro's MSP plan keeps a separate vendor list for each client and posts each alert straight into that client's channel.</p>
+    <div class="grid">
+      <div class="card"><h3>One group per client</h3><p>Up to 25 client groups. Each has its own vendor list, its own alert rule and its own Slack, Teams, Discord or Telegram channel. Name groups with your own codes; we never need client names.</p></div>
+      <div class="card"><h3>One digest for you</h3><p>Each client channel gets its own alerts and daily digest. You also get one overview digest that shows which client groups each new advisory touches.</p></div>
+      <div class="card"><h3>Proof you checked</h3><p>Every group keeps a dated log of each advisory on its watch list, alerted or below your rule, plus a daily count of advisories checked. Download it as CSV when a client or an insurer asks. Load each client's list from a CSV too.</p></div>
+      <div class="card"><h3>The maths</h3><p>About 48,000 CVEs were published in 2025, roughly 130 a day, and CISA added 245 to its actively exploited list. If the MSP plan saves your team about two engineer hours a month of feed-watching, it has paid for itself.<sup><a href="#msp-src">*</a></sup></p></div>
+    </div>
+    <p class="note" id="msp-src">* Sources: 48,185 CVEs in 2025 (The Stack, from CVE List data, Jan 2026); 245 KEV additions in 2025 (SecurityWeek, Jan 2026); US median pay for computer network support specialists $76,220 a year, about $37 an hour before overheads (US Bureau of Labor Statistics, May 2025). Your own costs will differ.</p>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <div class="grid four">
+      <div class="card">
+        <h3>Free dashboard</h3>
+        <div class="price">$0</div>
+        <ul><li>Open-source Vigil dashboard</li><li>Match advisories to your own inventory spreadsheet inside your browser</li><li>Nothing is uploaded</li><li>You host it yourself on GitHub</li></ul>
+      </div>
+      <div class="card">
+        <h3>Solo</h3>
+        <div class="price">$9 <small>/ month</small></div>
+        <ul><li>Up to 15 vendors</li><li>1 alert channel (Slack, Teams, Discord or Telegram)</li><li>Instant alerts plus a daily digest</li><li>Your own alert rule (exploited, CVSS, EPSS)</li></ul>
+        <a class="btn" href="mailto:vigilpro.support@gmail.com?subject=Vigil%20Pro%20Solo%20trial">Start 14-day free trial</a>
+      </div>
+      <div class="card">
+        <h3>Team</h3>
+        <div class="price">$29 <small>/ month</small></div>
+        <ul><li>Unlimited vendors from the supported list</li><li>Up to 5 alert channels</li><li>Instant alerts plus a daily digest</li><li>New vendors added on request within 3 business days</li></ul>
+        <a class="btn" href="mailto:vigilpro.support@gmail.com?subject=Vigil%20Pro%20Team%20trial">Start 14-day free trial</a>
+      </div>
+      <div class="card featured">
+        <h3>MSP</h3>
+        <div class="price">$99 <small>/ month</small></div>
+        <ul><li>Up to 25 client groups</li><li>Each group: its own vendors, rule and channel</li><li>Per-client daily digest plus one overview digest for you</li><li>Dated checked log per client, CSV download</li><li>CSV import of client lists</li><li>Unlimited vendors from the supported list</li><li>New vendors added on request within 2 business days</li></ul>
+        <a class="btn" href="mailto:vigilpro.support@gmail.com?subject=Vigil%20Pro%20MSP%20trial">Start 14-day free trial</a>
+      </div>
+    </div>
+    <p class="note">Every paid plan starts with a 14-day free trial, no card needed. Paid checkout opens soon. Prices in US dollars, billed monthly. Local taxes may be added at checkout. Cancel any time. See the <a href="refund.html">refund and cancellation policy</a>.</p>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <div class="grid">
+      <div class="card"><h3>What data do you keep?</h3><p>Your email, your vendor list and your alert channel address. Payment details are handled by our payment provider and never reach us. See the <a href="privacy.html">privacy policy</a>.</p></div>
+      <div class="card"><h3>How is it delivered?</h3><p>Fully automated. After checkout you get an email with a short setup form for your vendors and channel. Alerts start once the form is in.</p></div>
+      <div class="card"><h3>Does it replace a vulnerability scanner?</h3><p>No. Vigil Pro is an early-warning feed for vendor advisories. It does not scan your network or confirm that a device is affected.</p></div>
+      <div class="card"><h3>Does it check my version?</h3><p>No, on purpose. We alert on the product, and you check your version against the advisory. Version matching needs device data we do not want to hold, and vendor version strings are easy to get wrong.</p></div>
+      <div class="card"><h3>Which vendors are supported?</h3><p>Over 40 network, storage, server and software vendors, including Fortinet, Cisco, Palo Alto, Microsoft, Sophos, SonicWall, Juniper, HPE/Aruba, VMware, Ubiquiti, Synology and QNAP.</p></div>
+      <div class="card"><h3>Can I post alerts to my clients' channels?</h3><p>Yes, on the MSP plan. You can send alerts into channels you run for your own clients as part of your managed service. Reselling the feed as a separate product is not allowed.</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refunds and Cancellation</a><a href="mailto:vigilpro.support@gmail.com">Contact: vigilpro.support@gmail.com</a></p>
+  <p>Vigil Pro is run by Rahul Ratnakar, an individual seller based in India. Payments are processed by Dodo Payments, our merchant of record.</p>
+</footer>
+</body>
+</html>
