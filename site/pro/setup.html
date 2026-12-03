@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vigil Pro · Set up your alerts</title>
+<meta name="description" content="Tell Vigil Pro which vendors to watch and where to post alerts. Your setup is encrypted in your browser before you send it.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<style>
+label{display:block;font-weight:600;font-size:.95rem;margin:12px 0 4px}
+.hint{color:var(--muted);font-size:.88rem;font-weight:400}
+input,select,textarea{width:100%;box-sizing:border-box;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text)}
+textarea{min-height:90px}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.check{display:flex;gap:8px;align-items:center;font-weight:600;margin-top:12px}.check input{width:auto}
+.group{margin-top:16px}.group h3{display:flex;justify-content:space-between;align-items:center}
+button{font:inherit;cursor:pointer}
+.btn{border:0}.linkbtn{background:none;border:0;color:var(--accent);padding:0;font-size:.9rem}
+#out{display:none}#block{min-height:140px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;word-break:break-all}
+.err{color:#b42318;font-weight:600;margin-top:12px}
+.ok{background:#ecf8f2;border:1px solid #b7e4cf;border-radius:12px;padding:16px;margin-top:16px}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">VIGIL<span>PRO</span></a>
+  <nav><a href="index.html#how">How it works</a><a href="index.html#faq">FAQ</a></nav>
+</header>
+<main class="doc">
+  <h1>Set up your alerts</h1>
+  <p class="lead">Tell us which vendors to watch and where to post alerts. When you press <b>Encrypt</b>, this page locks your setup, webhook links included, with our public key inside your browser. You email us the locked block. Only our automated setup job can open it; nobody reads your webhook links.</p>
+  <p class="note">Use group codes like C01 or HQ, not client names. Only vendor and product names, never device lists, versions, IP addresses or customer data. <a href="privacy.html">Privacy Policy</a>.</p>
+
+  <div id="nokey" class="err" hidden>Setup is not open yet. Please email <a href="mailto:vigilpro.support@gmail.com">vigilpro.support@gmail.com</a> and we will help you by email.</div>
+
+  <form id="f" autocomplete="off">
+    <label for="plan">Plan <span class="hint">(the one you started a trial or subscription for)</span></label>
+    <select id="plan"><option value="solo">Solo: 1 channel, up to 15 vendors</option><option value="team">Team: up to 5 channels</option><option value="msp" selected>MSP: up to 25 client groups</option></select>
+
+    <div id="groups"></div>
+    <button type="button" class="linkbtn" id="add">+ Add another group</button>
+
+    <div id="ovwrap" class="card group">
+      <h3>Your overview digest <span class="hint">(MSP, optional)</span></h3>
+      <p class="note">One daily message to your own team showing which client groups each new advisory touches.</p>
+      <div class="row">
+        <div><label>Channel</label><select class="ctype" id="ovtype"><option value="">None</option><option>slack</option><option>teams</option><option>discord</option><option>telegram</option></select></div>
+        <div><label>Webhook link</label><input id="ovurl" type="url" placeholder="https://..."></div>
+        <div class="tg" hidden><label>Telegram chat ID</label><input id="ovchat"></div>
+      </div>
+    </div>
+
+    <label class="check"><input type="checkbox" id="agree" required> I have read the <a href="terms.html">Terms</a> and I am allowed to post to these channels.</label>
+    <div id="err" class="err" role="alert"></div>
+    <button class="btn" type="submit" id="go">Encrypt my setup</button>
+  </form>
+
+  <div id="out" class="ok">
+    <h3>Done. Now email this block to us</h3>
+    <p class="note">Copy everything in the box and send it to <b>vigilpro.support@gmail.com</b> from the email you signed up with. It only makes sense to our setup job. We reply when your alerts are live, usually within one working day.</p>
+    <textarea id="block" readonly></textarea>
+    <button class="btn" type="button" id="copy">Copy</button>
+    <a class="btn ghost" id="mail" href="#">Open email</a>
+  </div>
+
+  <h2>Where do I get a webhook link?</h2>
+  <ul class="note">
+    <li><b>Slack:</b> create an app with Incoming Webhooks turned on, add it to the channel, copy the link that starts with https://hooks.slack.com/.</li>
+    <li><b>Microsoft Teams:</b> in the channel, open Workflows, choose "Post to a channel when a webhook request is received", copy the link it gives you.</li>
+    <li><b>Discord:</b> Channel settings, Integrations, Webhooks, New Webhook, Copy Webhook URL.</li>
+    <li><b>Telegram:</b> make a bot with @BotFather, add it to the group, use https://api.telegram.org/bot&lt;token&gt;/sendMessage and the group's chat ID.</li>
+  </ul>
+</main>
+<footer>
+  <p><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refunds and Cancellation</a><a href="mailto:vigilpro.support@gmail.com">Contact: vigilpro.support@gmail.com</a></p>
+</footer>
+
+<template id="gt">
+  <div class="card group">
+    <h3><span class="gtitle">Group</span> <button type="button" class="linkbtn rm">Remove</button></h3>
+    <div class="row">
+      <div><label>Group code <span class="hint">(e.g. C01)</span></label><input class="code" maxlength="20" pattern="[A-Za-z0-9_\-]{1,20}" required></div>
+      <div><label>Send</label><select class="mode"><option value="instant">Each alert</option><option value="digest">Daily digest</option></select></div>
+    </div>
+    <label>Vendors or products to watch <span class="hint">(one per line; vendor, or vendor:product like citrix:netscaler)</span></label>
+    <textarea class="watch" required placeholder="fortinet&#10;citrix:netscaler&#10;microsoft:exchange"></textarea>
+    <div class="row">
+      <div><label class="check"><input type="checkbox" class="kev" checked> Always alert if actively exploited (CISA KEV)</label></div>
+      <div><label>Also alert at CVSS of at least <span class="hint">(blank = off)</span></label><input class="cvss" type="number" min="0" max="10" step="0.1" value="9.0"></div>
+      <div><label>Or EPSS of at least <span class="hint">(0 to 1, blank = off)</span></label><input class="epss" type="number" min="0" max="1" step="0.01"></div>
+    </div>
+    <div class="row">
+      <div><label>Channel</label><select class="ctype" required><option>slack</option><option>teams</option><option>discord</option><option>telegram</option></select></div>
+      <div><label>Webhook link</label><input class="url" type="url" placeholder="https://..." required></div>
+      <div class="tg" hidden><label>Telegram chat ID</label><input class="chat"></div>
+    </div>
+  </div>
+</template>
+
+<script>
+// Public key only. The matching private key never leaves the private setup job.
+const PUBLIC_KEY = `{{ONBOARD_PUBLIC_KEY}}`;
+const LIMITS = {solo: [1, 15], team: [5, null], msp: [25, null]};
+const $ = (s, el = document) => el.querySelector(s);
+const groupsEl = $('#groups');
+
+function tgToggle(scope) {
+  scope.querySelectorAll('.ctype').forEach(sel => {
+    const tg = sel.closest('.row').querySelector('.tg');
+    const f = () => { tg.hidden = sel.value !== 'telegram'; };
+    sel.addEventListener('change', f); f();
+  });
+}
+function renumber() {
+  [...groupsEl.children].forEach((g, i) => { $('.gtitle', g).textContent = 'Group ' + (i + 1); });
+  const plan = $('#plan').value;
+  $('#ovwrap').hidden = plan !== 'msp';
+  $('#add').hidden = groupsEl.children.length >= LIMITS[plan][0];
+}
+function addGroup() {
+  const node = $('#gt').content.firstElementChild.cloneNode(true);
+  $('.rm', node).addEventListener('click', () => { if (groupsEl.children.length > 1) { node.remove(); renumber(); } });
+  groupsEl.appendChild(node); tgToggle(node); renumber();
+}
+$('#add').addEventListener('click', addGroup);
+$('#plan').addEventListener('change', renumber);
+tgToggle($('#ovwrap'));
+addGroup();
+
+const num = v => v === '' ? null : Number(v);
+function channel(type, url, chat) {
+  const c = {type, url: url.trim()};
+  if (!/^https:\/\//.test(c.url)) throw new Error('Webhook links must start with https://');
+  if (type === 'telegram') { if (!chat.trim()) throw new Error('Telegram needs a chat ID'); c.chat_id = chat.trim(); }
+  return c;
+}
+function collect() {
+  const plan = $('#plan').value, [maxG, maxW] = LIMITS[plan];
+  const groups = [...groupsEl.children].map((g, i) => {
+    const code = $('.code', g).value.trim();
+    if (!/^[A-Za-z0-9_-]{1,20}$/.test(code)) throw new Error(`Group ${i + 1}: use a short code (letters and digits), not a client name`);
+    const watch = $('.watch', g).value.split(/[\n,]/).map(s => s.trim()).filter(Boolean);
+    if (!watch.length) throw new Error(`Group ${code}: add at least one vendor`);
+    if (maxW && watch.length > maxW) throw new Error(`Group ${code}: your plan allows ${maxW} entries`);
+    return {code, watch, mode: $('.mode', g).value,
+      rule: {kev: $('.kev', g).checked, cvss_min: num($('.cvss', g).value), epss_min: num($('.epss', g).value)},
+      channel: channel($('.ctype', g).value, $('.url', g).value, $('.chat', g).value)};
+  });
+  if (groups.length > maxG) throw new Error(`Your plan allows ${maxG} group(s)`);
+  if (new Set(groups.map(g => g.code)).size !== groups.length) throw new Error('Each group needs a different code');
+  const out = {v: 1, plan_asked: plan, groups};
+  if (plan === 'msp' && $('#ovtype').value) out.overview = channel($('#ovtype').value, $('#ovurl').value, $('#ovchat').value);
+  return out;
+}
+
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+async function encrypt(obj) {
+  const der = Uint8Array.from(atob(PUBLIC_KEY.replace(/-----[^-]+-----|\s/g, '')), c => c.charCodeAt(0));
+  const pub = await crypto.subtle.importKey('spki', der, {name: 'RSA-OAEP', hash: 'SHA-256'}, false, ['encrypt']);
+  const aes = await crypto.subtle.generateKey({name: 'AES-GCM', length: 256}, true, ['encrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, aes, new TextEncoder().encode(JSON.stringify(obj)));
+  const wrapped = await crypto.subtle.encrypt({name: 'RSA-OAEP'}, pub, await crypto.subtle.exportKey('raw', aes));
+  return ['VPS1', b64(wrapped), b64(iv), b64(ct), 'END'].join(':');
+}
+
+if (PUBLIC_KEY.includes('{{')) { $('#nokey').hidden = false; $('#go').disabled = true; }
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault(); $('#err').textContent = '';
+  try {
+    const block = await encrypt(collect());
+    $('#block').value = block; $('#out').style.display = 'block'; $('#f').hidden = true;
+    $('#mail').href = 'mailto:vigilpro.support@gmail.com?subject=' + encodeURIComponent('Vigil Pro setup') +
+      '&body=' + encodeURIComponent(block);
+    $('#out').scrollIntoView({behavior: 'smooth'});
+  } catch (x) { $('#err').textContent = x.message || 'Something went wrong. Please email us.'; }
+});
+$('#copy').addEventListener('click', () => { $('#block').select(); navigator.clipboard?.writeText($('#block').value); $('#copy').textContent = 'Copied'; });
+</script>
+</body>
+</html>
