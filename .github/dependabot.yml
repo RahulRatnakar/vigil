@@ -1,0 +1,11 @@
+# Keeps the pinned GitHub Actions up to date. Dependencies for the collector are installed
+# inline in the workflow, so github-actions is the only ecosystem with anything to check.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "ci"
