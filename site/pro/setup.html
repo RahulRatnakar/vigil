@@ -100,7 +100,17 @@ button{font:inherit;cursor:pointer}
 
 <script>
 // Public key only. The matching private key never leaves the private setup job.
-const PUBLIC_KEY = `{{ONBOARD_PUBLIC_KEY}}`;
+const PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
+MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAmlFhAU/fjzq3B2ExfOA8
+LeHGbgoxguSZjRYIH+9XM46wmhvPGm1A+Af8pItars0nzKSxNkoQb2H2KMJfXx0z
+S64xGGz+RQsWs3S+SLznMwaX1WMPWLClO+xisGwThWiQOLpfPXuaVNMcdSvs59uC
+YW6RDzVFrtWUy6me/VhJyy+IFQreGBA6T6igp1n6NknZ6YTdaeUCAuhBL2+66ESZ
+7k3lCeDNy8F2+edqrBBmz/H4x4gS1Z4xfbTy2fLaXHgg7kyWEKFx//rSEf7TtAgz
+k10/4u14xe9lEp2jyUcoqjaPLkyHj9thLJWg7p8127w6aPG7dk4nqJCN0xTHtcad
+aUVJk+1wlJe5DQwIccXGPH42hdX+yauy8/k5kZJExpebyUfrpkOvxL8Altfd9pXt
+CbKkx42/jUqhi0nl4m+U5jiRWmYfPW0CZ6ExjRMzhK8cu7H2sHsSO3rXNvnvPeJO
+EDvP+RdjVT4Q6F6Vvo6UpedeWCL+22JbHxP2czXSNcqZAgMBAAE=
+-----END PUBLIC KEY-----`;
 const LIMITS = {solo: [1, 15], team: [5, null], msp: [25, null]};
 const $ = (s, el = document) => el.querySelector(s);
 const groupsEl = $('#groups');
