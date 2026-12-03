@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vigil Pro · Set up your alerts</title>
 <meta name="description" content="Tell Vigil Pro which vendors to watch and where to post alerts. Your setup is encrypted in your browser before you send it.">
-<meta name="robots" content="noindex">
 <link rel="stylesheet" href="style.css">
 <style>
 label{display:block;font-weight:600;font-size:.95rem;margin:12px 0 4px}
@@ -135,6 +134,9 @@ function addGroup() {
 }
 $('#add').addEventListener('click', addGroup);
 $('#plan').addEventListener('change', renumber);
+// preselect the plan the visitor clicked on the pricing page
+const _p = new URLSearchParams(location.search).get('plan');
+if (_p && [...$('#plan').options].some(o => o.value === _p)) { $('#plan').value = _p; renumber(); }
 tgToggle($('#ovwrap'));
 addGroup();
 
