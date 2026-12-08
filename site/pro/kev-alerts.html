@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CISA KEV alerts in Slack or Teams, filtered to your vendors · Vigil Pro</title>
+<meta name="description" content="Free and paid ways to get CISA Known Exploited Vulnerabilities (KEV) alerts in Slack, Microsoft Teams, Discord or email, and how to see only the ones that hit vendors you or your clients run.">
+<link rel="canonical" href="https://rahulratnakar.github.io/vigil/pro/kev-alerts.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.compare{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.95rem}
+.compare th,.compare td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.compare thead th{border-top:0;background:#eef3f7}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+article p,article li{max-width:720px}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">VIGIL<span>PRO</span></a>
+  <nav><a href="index.html#how">How it works</a><a href="index.html#msp">For MSPs</a><a href="index.html#pricing">Pricing</a></nav>
+</header>
+<main>
+<article>
+  <div class="hero">
+    <h1>CISA KEV alerts in Slack or Teams, filtered to the vendors you run</h1>
+    <p>CISA's Known Exploited Vulnerabilities (KEV) catalog is the shortest list of "patch this now" bugs there is. Getting told when it changes is easy and free. Getting told only when it touches a product you, or one of your clients, actually runs takes a little more. This page covers both.</p>
+  </div>
+
+  <section>
+    <h2>What the KEV catalog is</h2>
+    <p>KEV is a list kept by the US Cybersecurity and Infrastructure Security Agency (CISA) of vulnerabilities with reliable evidence of exploitation in the wild. US federal agencies must fix KEV entries by a set due date; everyone else uses it as a priority list. CISA added 245 entries in 2025, so about five a week, against roughly 130 new CVEs a day overall.</p>
+    <p>Most of those five a week will not touch your stack. The work is spotting the one that does.</p>
+  </section>
+
+  <section>
+    <h2>Free ways to get KEV alerts</h2>
+    <p>Start here. If one of these is enough for you, you do not need to pay anyone.</p>
+    <div class="grid">
+      <div class="card"><h3>CISA email (GovDelivery)</h3><p>CISA sends an email each time it adds entries to the catalog. Subscribe to the KEV topic on CISA's GovDelivery page. CISA retired its KEV RSS feed in 2025 and points people to this email instead. You get every addition, for every vendor.</p></div>
+      <div class="card"><h3>VulnCheck Community</h3><p>A free account gives email or Slack alerts each time VulnCheck adds an entry to its own KEV list, which includes CISA's entries and many more. Slack needs a bot token you create. Every addition, for every vendor.</p></div>
+      <div class="card"><h3>Build it yourself</h3><p>CISA publishes the catalog as JSON and CSV. A small script, an n8n or Power Automate flow, or a GitHub Action can poll it and post new entries to a webhook. Free, apart from your time to build and maintain it.</p></div>
+      <div class="card"><h3>Open-source Vigil dashboard</h3><p>The free Vigil dashboard matches KEV and vendor advisories against an inventory spreadsheet inside your browser. Nothing is uploaded. It shows matches when you look; it does not send alerts.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where the free options stop</h2>
+    <ul>
+      <li><strong>Every entry, for every vendor.</strong> The CISA email and VulnCheck alerts cover the whole catalog. You still read each one to decide whether it is yours.</li>
+      <li><strong>KEV only.</strong> A vendor's critical advisory often lands days before CISA adds it to KEV, or never gets added. A KEV-only feed misses those.</li>
+      <li><strong>One destination.</strong> Email or one Slack channel. Microsoft Teams, Discord and Telegram are not built in.</li>
+      <li><strong>No per-client view.</strong> If you run IT for many clients, nothing tells you which clients a new advisory touches or posts it to that client's channel.</li>
+      <li><strong>No record.</strong> When a client or an insurer asks "how do you track critical vulnerabilities?", an inbox is a weak answer.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How Vigil Pro differs</h2>
+    <div class="tablewrap">
+    <table class="compare">
+      <thead><tr><th></th><th>CISA email</th><th>VulnCheck Community</th><th>Vigil Pro</th></tr></thead>
+      <tbody>
+        <tr><th>Price</th><td>Free</td><td>Free</td><td>From $9/month, 14-day free trial</td></tr>
+        <tr><th>Sources</th><td>CISA KEV</td><td>VulnCheck KEV</td><td>CISA KEV, CVE List, NVD, FIRST EPSS, vendor feeds</td></tr>
+        <tr><th>Filtered to your vendors or products</th><td>No</td><td>No</td><td>Yes</td></tr>
+        <tr><th>Your own rule</th><td>No</td><td>No</td><td>Exploited, CVSS, EPSS</td></tr>
+        <tr><th>Where alerts go</th><td>Email</td><td>Email, Slack</td><td>Slack, Teams, Discord, Telegram</td></tr>
+        <tr><th>Separate list and channel per client</th><td>No</td><td>No</td><td>Up to 25 (MSP plan)</td></tr>
+        <tr><th>Dated checked log, CSV</th><td>No</td><td>No</td><td>Yes (MSP plan)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Compared from each provider's public pages in December 2026. Tell us at vigilpro.support@gmail.com if anything here is out of date and we will fix it.</p>
+  </section>
+
+  <section>
+    <h2>What an alert looks like</h2>
+    <p>When an advisory matches a vendor or product on your list and meets your rule (by default: on the KEV list, or CVSS 9.0 and above), Vigil Pro posts one message to your channel: the vendor and product, the CVE, whether it is actively exploited, the CVSS score, a link to the advisory and a short summary you can paste into a ticket. Each day you also get a digest of what was checked.</p>
+    <p>Vigil Pro does not scan your network or check versions. It tells you that a product you named has a serious advisory; you check your version against it. That is on purpose: version matching needs device data we do not want to hold.</p>
+  </section>
+
+  <section>
+    <h2>For MSPs</h2>
+    <p>On the MSP plan each client gets its own group, named with your own code, with its own vendor list, rule and channel. A new FortiGate advisory goes only to the clients that run FortiGate, and you get one overview digest that lists which clients each advisory touched. Load client lists from CSV. We never need client names, device lists or IP addresses.</p>
+    <a class="btn" href="setup.html?plan=msp">Start a 14-day MSP trial</a><a class="btn ghost" href="index.html#pricing">See all plans</a>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <div class="grid">
+      <div class="card"><h3>How fast are alerts?</h3><p>Most arrive within about an hour of the source publishing. Sources are read every 15 minutes, and alerts go out on a schedule. This is a typical figure, not a guarantee.</p></div>
+      <div class="card"><h3>Do I need a card for the trial?</h3><p>No. You set it up yourself on the setup page. Your webhook links are encrypted in your browser before they leave it.</p></div>
+      <div class="card"><h3>Is this affiliated with CISA or VulnCheck?</h3><p>No. Vigil Pro is an independent service that reads public data. CISA and VulnCheck are named here only to compare options.</p></div>
+    </div>
+  </section>
+
+  <p class="note">Sources: CISA KEV catalog and its May 2025 notice on KEV email updates (cisa.gov); VulnCheck alerts documentation (docs.vulncheck.com/alerts); 245 KEV additions in 2025 (SecurityWeek, Jan 2026); 48,185 CVEs in 2025 (The Stack, Jan 2026).</p>
+</article>
+</main>
+<footer>
+  <p><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refunds and Cancellation</a><a href="mailto:vigilpro.support@gmail.com">Contact: vigilpro.support@gmail.com</a></p>
+  <p>Vigil Pro is run by Rahul Ratnakar, an individual seller based in India.</p>
+</footer>
+</body>
+</html>
