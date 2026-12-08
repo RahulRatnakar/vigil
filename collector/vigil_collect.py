@@ -9,6 +9,7 @@ from vendors import load_vmap
 RETAIN_DAYS = 90
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'site', 'data', 'advisories.json')
+KEV_OUT = os.path.join(HERE, '..', 'site', 'data', 'kev.json')
 
 
 def iso(d):
@@ -57,7 +58,25 @@ def merge(a, b):
     return a
 
 
-def run(now, prev, fetch, vmap, sleep=time.sleep, nvd_delay=6.0):
+def kev_recent(feed, now, vmap, days=RETAIN_DAYS):
+    """CISA KEV rows added in the last `days`, kept with CISA's own vendor/product names and dates,
+    for the public KEV check page (site/pro/kev-check.html). advisories.json can't serve that page:
+    its `published` becomes the CVE date once other sources merge in, not the date CISA added it."""
+    cutoff = (now - timedelta(days=days)).date().isoformat()
+    items = []
+    for v in feed.get('rows', []):
+        added = str(v.get('dateAdded') or '')[:10]
+        if not added or added < cutoff:
+            continue
+        items.append({'id': v['cveID'], 'vendor': v.get('vendorProject') or '', 'product': v.get('product') or '',
+                      'name': v.get('vulnerabilityName') or '', 'key': sources.vendor_for_cve(v.get('vendorProject'), vmap),
+                      'added': added, 'due': str(v.get('dueDate') or '')[:10] or None,
+                      'ransomware': (v.get('knownRansomwareCampaignUse') or '').lower() == 'known'})
+    items.sort(key=lambda i: (i['added'], i['id']), reverse=True)
+    return {'generated': iso(now), 'days': days, 'catalog': feed.get('catalog'), 'released': feed.get('released'), 'items': items}
+
+
+def run(now, prev, fetch, vmap, sleep=time.sleep, nvd_delay=6.0, extras=None):
     prev = prev or {}
     adv = {a['id']: dict(a) for a in prev.get('advisories', [])}
     status = dict(prev.get('sources', {}))
@@ -102,6 +121,8 @@ def run(now, prev, fetch, vmap, sleep=time.sleep, nvd_delay=6.0):
         if (a['vendor'] or a['kev']) and newest > cutoff:
             keep.append(a)
     keep.sort(key=lambda a: a.get('modified') or '', reverse=True)
+    if extras is not None and 'kev_feed' in ctx:      # only when KEV answered this run; else the old kev.json stays
+        extras['kev'] = kev_recent(ctx['kev_feed'], now, vmap)
     return {'generated': iso(now), 'last_run': iso(now), 'sources': status, 'advisories': keep}
 
 
@@ -130,7 +151,8 @@ def main(argv=None):
     args = ap.parse_args(argv)
     vmap = load_vmap(HERE)
     prev = load_prev(OUT)
-    out = run(datetime.now(timezone.utc), prev, http_fetch, vmap, nvd_delay=0.6 if os.environ.get('NVD_API_KEY') else 6.0)
+    extras = {}
+    out = run(datetime.now(timezone.utc), prev, http_fetch, vmap, nvd_delay=0.6 if os.environ.get('NVD_API_KEY') else 6.0, extras=extras)
     for sid, s in out['sources'].items():
         print(f'{sid:10} {s["status"]:5} {s["error"] or ""}')
     print(f'advisories: {len(out["advisories"])}  (ours: {sum(1 for a in out["advisories"] if a["vendor"])}, exploited: {sum(1 for a in out["advisories"] if a["kev"])})')
@@ -142,6 +164,10 @@ def main(argv=None):
         old = {a['id'] for a in prev.get('advisories', [])}
         with open(os.path.join(HERE, '..', 'site', 'data', '.new.json'), 'w', encoding='utf-8') as f:
             json.dump([a for a in out['advisories'] if a['id'] not in old], f)
+        if 'kev' in extras:
+            with open(KEV_OUT, 'w', encoding='utf-8') as f:
+                json.dump(extras['kev'], f, separators=(',', ':'))
+            print(f'kev.json: {len(extras["kev"]["items"])} KEV adds in {RETAIN_DAYS} days')
         # the page merges the same watch list, so labels and inventory matching agree with the collector
         try:
             watch = json.load(open(os.path.join(HERE, 'watch.json'), encoding='utf-8'))

@@ -26,11 +26,14 @@ def _json(ctx, url):
 
 def kev(ctx):
     out = []
-    for v in _json(ctx, KEV_URL).get('vulnerabilities', []):
+    feed_ = _json(ctx, KEV_URL)
+    ctx['kev_feed'] = {'catalog': feed_.get('catalogVersion'), 'released': feed_.get('dateReleased'), 'rows': []}
+    for v in feed_.get('vulnerabilities', []):
         cid = v.get('cveID')
         if not cid:
             continue
         ctx['kev_ids'].add(cid)
+        ctx['kev_feed']['rows'].append(v)
         when = ctx['parse'](v.get('dateAdded'))
         out.append({'id': cid, 'title': v.get('vulnerabilityName', ''), 'vendor': vendor_for_cve(v.get('vendorProject'), ctx['vmap']),
                     'products': [v['product']] if v.get('product') else [], 'kev': True, 'published': when, 'modified': when,
