@@ -23,3 +23,4 @@ footer a{color:var(--muted);margin-right:16px}
 .grid.four{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 
 .card.featured{box-shadow:0 0 0 2px var(--accent) inset}
+.card.founding{margin-top:16px}
