@@ -55,3 +55,7 @@ See [docs/SETUP.md](docs/SETUP.md). It only needs the github.com website.
 - **Matching tests:** `node --test site/tests/match.test.mjs`
 - **Vendor list:** `collector/vendors.json`. Add aliases there when the inventory uses a new spelling, and `product_aliases` when a product is named differently in the tracker.
 - **Local preview with fixtures:** `site/index.html?src=tests/fixtures/advisories.json` with `site/tests/fixtures/inventory-sample.xlsx`. Both are fake data.
+
+## License
+
+MIT, see [LICENSE](LICENSE). This covers Vigil's own code. The paid Vigil Pro sender is a separate, private project and is not covered. Bundled third-party files keep their own licenses: `site/vendor/three.module.min.js` (three.js, MIT) and `site/vendor/xlsx.full.min.js` (SheetJS Community Edition, Apache-2.0).
