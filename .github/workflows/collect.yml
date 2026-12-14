@@ -54,6 +54,10 @@ jobs:
       - name: Publish vendor map
         run: cp collector/vendors.json site/data/vendors.json
 
+      # per-vendor KEV pages for search (site/pro/kev/) and the sitemap; never fails the run
+      - name: Build vendor KEV pages
+        run: python collector/kev_pages.py
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
