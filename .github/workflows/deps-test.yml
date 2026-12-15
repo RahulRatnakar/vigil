@@ -1,0 +1,15 @@
+name: deps bump test (temporary, branch only)
+on:
+  push:
+    branches: [deps-bump-2026-12]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python --version && python -m unittest discover -s collector/tests
