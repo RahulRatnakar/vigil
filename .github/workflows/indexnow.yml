@@ -1,0 +1,26 @@
+# Manual only. Tells Bing (and other IndexNow engines; Google does not use it)
+# that the Vigil Pro pages in the live sitemap were added or changed.
+# Run it after new pages go live, not on a schedule: IndexNow asks for changed URLs only.
+# Key file lives in site/pro/, so only URLs under /vigil/pro/ are valid (indexnow.org/documentation).
+name: indexnow
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit live sitemap URLs to IndexNow
+        run: |
+          set -euo pipefail
+          KEY=d4f8283c8b8ff9d8fdac08d9c6b62b42
+          BASE=https://rahulratnakar.github.io/vigil/pro/
+          curl -fsS "${BASE}${KEY}.txt" | grep -qx "$KEY" || { echo "key file not live yet"; exit 1; }
+          curl -fsS "${BASE}sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' | grep "^$BASE" > urls.txt
+          echo "$(wc -l < urls.txt) URLs"
+          jq -R . urls.txt | jq -s --arg k "$KEY" --arg l "${BASE}${KEY}.txt" \
+            '{host:"rahulratnakar.github.io",key:$k,keyLocation:$l,urlList:.}' > body.json
+          code=$(curl -sS -o resp.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @body.json)
+          echo "HTTP $code"; cat resp.txt || true
+          [ "$code" = 200 ] || [ "$code" = 202 ]
