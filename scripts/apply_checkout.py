@@ -14,7 +14,7 @@ def main(path):
         sys.exit("products.json is %r mode; only live links go on the site" % data.get("mode"))
     links = {p["plan"]: p.get("link") for p in data["products"]}
     s = open(PAGE).read()
-    for plan in ("solo", "team", "msp"):
+    for plan in ("solo", "team", "msp", "insurance_pack"):
         url = links.get(plan)
         if not url or not url.startswith("https://checkout.dodopayments.com/buy/pdt_"):
             sys.exit("no live checkout link for %s" % plan)
@@ -22,7 +22,7 @@ def main(path):
     if "{{CHECKOUT_" in s:
         sys.exit("placeholder left in page")
     open(PAGE, "w").write(s)
-    print("filled 3 checkout links")
+    print("filled 4 checkout links")
 
 if __name__ == "__main__":
     main(sys.argv[1])
