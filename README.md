@@ -2,6 +2,11 @@
 
 VIGIL tells you about new vulnerability advisories **for the vendors in our inventory** within about 30 minutes of publication, and shows which devices and clients each one touches.
 
+- **Live dashboard:** https://rahulratnakar.github.io/vigil/
+- **Free exploited-bug check** (CISA KEV adds for your vendors, runs in your browser): https://rahulratnakar.github.io/vigil/pro/kev-check.html
+- **Exploited bugs by vendor:** https://rahulratnakar.github.io/vigil/pro/kev/
+- **Vigil Pro** (paid alerts to Slack, Teams, Discord or Telegram, per client for MSPs): https://rahulratnakar.github.io/vigil/pro/
+
 ## How it works
 
 ```
