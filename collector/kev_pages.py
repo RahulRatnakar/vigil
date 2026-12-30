@@ -31,6 +31,16 @@ PAGES = [
     ('f5', 'F5', ['f5'], None),
     ('acronis', 'Acronis', ['acronis'], None),
     ('hpe', 'HPE', ['hewlett packard enterprise (hpe)', 'hpe', 'hewlett packard enterprise'], 'hpe'),
+    # 2026-12-30: vendors MSPs run that had KEV adds in the last 90 days but no page
+    ('mitel', 'Mitel', ['mitel'], None),
+    ('veeam', 'Veeam', ['veeam'], None),
+    ('apple', 'Apple', ['apple'], None),
+    ('google', 'Google', ['google'], None),
+    ('adobe', 'Adobe', ['adobe'], None),
+    ('zyxel', 'Zyxel', ['zyxel'], None),
+    ('beyondtrust', 'BeyondTrust', ['beyondtrust'], None),
+    ('atlassian', 'Atlassian', ['atlassian'], None),
+    ('ahsay', 'Ahsay', ['ahsay'], None),
 ]
 STATIC = ['', 'kev-alerts.html', 'kev-check.html', 'setup.html', 'terms.html', 'privacy.html', 'refund.html']
 
