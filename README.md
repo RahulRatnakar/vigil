@@ -1,6 +1,6 @@
 # VIGIL
 
-VIGIL tells you about new vulnerability advisories **for the vendors in our inventory** within about 30 minutes of publication, and shows which devices and clients each one touches.
+VIGIL tells you about new vulnerability advisories **for the vendors you run** within about 30 minutes of publication, and shows which devices and clients each one touches.
 
 ## How it works
 
